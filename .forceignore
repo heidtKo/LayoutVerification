@@ -2,3 +2,6 @@
 **/.eslintrc.json
 **/__*__
 force-app/main/default/customMetadata/copado__UISection.copadoQuality__PMD_Extension_Configuration_Settings.md-meta.xml
+
+force-app/main/default/classes/LayoutValidationDetailsExpressionTest.cls
+force-app/main/default/classes/LayoutValidationDetailsExpressionTest.cls-meta.xml 
