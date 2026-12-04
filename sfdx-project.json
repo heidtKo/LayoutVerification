@@ -1,12 +1,27 @@
 {
   "packageDirectories": [
     {
+      "versionName": "ver 0.1",
+      "versionNumber": "0.1.0.NEXT",
       "path": "force-app",
-      "default": true
+      "default": true,
+      "package": "Layout Validation Quality Gate",
+      "versionDescription": "",
+      "dependencies": [
+        {
+          "package": "copadoDeployer@27.61"
+        }
+      ]
     }
   ],
   "name": "Layout Verification",
   "namespace": "",
   "sfdcLoginUrl": "https://login.salesforce.com",
-  "sourceApiVersion": "66.0"
+  "sourceApiVersion": "66.0",
+  "packageAliases": {
+    "Layout Validation Quality Gate": "0HoWs000000JOGLKA4",
+    "copadoDeployer@27.61": "04tWU000000YyplYAC",
+    "copadoSourceFormat@9.46":"04tP7000003sVujIAE",
+    "copadoQuality@6.11":"04tP7000003mi53IAA"
+  }
 }

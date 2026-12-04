@@ -86,3 +86,4 @@ force-app/main/default/customMetadata/copado__UISection.copadoQuality__PMD_Exten
 .gitignore
 
 force-app/main/default/classes/random-file-for-demo.txt
+helpers/.commands
