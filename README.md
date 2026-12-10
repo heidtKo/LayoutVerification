@@ -34,7 +34,8 @@ sf package install --package 04tWs0000010iJpIAI --target-org <YourOrgAlias> --wa
 ```
 
 ### 2. Manual Post-Installation Step
-Because Salesforce cannot package additions to managed picklist fields that are owned by a different namespace (`copado`), you **must manually** add the picklist value `"Layout Validation"` to the `copado__ExtensionTool__c` field on the `copado__ExtensionConfiguration__c` object after installing the package.
+* Because Salesforce cannot package additions to managed picklist fields that are owned by a different namespace (`copado`), you **must manually** add the picklist value `"Layout Validation"` to the `copado__ExtensionTool__c` field on the `copado__ExtensionConfiguration__c` object after installing the package.
+* also, add the `"Layout Validation"` picklist values to the test tool field on the quality gate rule object.
 
 ## Configuration
 
