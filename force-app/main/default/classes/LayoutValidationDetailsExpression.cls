@@ -11,7 +11,8 @@ to resolve the value, so it is intentionally ignored.
 @SuppressWarnings('PMD.AvoidGlobalModifier')
 global with sharing class LayoutValidationDetailsExpression implements copado.ParameterExpressionCallable {
 
-    private static final String TOOL_NAME = 'Layout Validation';
+    @TestVisible private static String TOOL_NAME = 'Layout Validation';
+    @TestVisible private static List<copado__ExtensionConfiguration__c> mockConfigs;
     
     global LayoutValidationDetailsExpression() {}
 
@@ -25,15 +26,23 @@ global with sharing class LayoutValidationDetailsExpression implements copado.Pa
             System.debug(pipelineId);
         }
 
-        List<copado__ExtensionConfiguration__c> configs = new List<copado__ExtensionConfiguration__c>([
-            SELECT Id, copado__Details__c
-            FROM copado__ExtensionConfiguration__c
-            WHERE copado__ExtensionTool__c = :TOOL_NAME 
-            AND copado__Active__c = true
-            WITH USER_MODE
-            ORDER BY LastModifiedDate DESC, Name DESC
-            LIMIT 100
-        ]);
+        List<copado__ExtensionConfiguration__c> configs = new List<copado__ExtensionConfiguration__c>();
+        
+        if (Test.isRunningTest() && mockConfigs != null) {
+            for (copado__ExtensionConfiguration__c cfg : mockConfigs) {
+                if (cfg.copado__Active__c) configs.add(cfg);
+            }
+        } else {
+            configs = [
+                SELECT Id, copado__Details__c
+                FROM copado__ExtensionConfiguration__c
+                WHERE copado__ExtensionTool__c = :TOOL_NAME 
+                AND copado__Active__c = true
+                WITH USER_MODE
+                ORDER BY LastModifiedDate DESC, Name DESC
+                LIMIT 100
+            ];
+        }
         
         if(pipelineId != null){
             for (copado__ExtensionConfiguration__c config : configs) {

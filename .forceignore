@@ -3,5 +3,4 @@
 **/__*__
 force-app/main/default/customMetadata/copado__UISection.copadoQuality__PMD_Extension_Configuration_Settings.md-meta.xml
 
-force-app/main/default/classes/LayoutValidationDetailsExpressionTest.cls
-force-app/main/default/classes/LayoutValidationDetailsExpressionTest.cls-meta.xml 
+force-app/main/default/objects/copado__ExtensionConfiguration__c/**

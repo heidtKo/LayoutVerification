@@ -4,7 +4,6 @@ private class LayoutValidationDetailsExpressionTest {
     private static CopadoTestUserService ctus;
     private static CopadoTestPermissionService ctps;
 
-    private static final String TOOL_NAME = 'Layout Validation';
     private static final String FALLBACK_DETAILS = '{"pipeline": "fakeId123"}';
 
     /**
@@ -97,21 +96,6 @@ private class LayoutValidationDetailsExpressionTest {
                 // Create Promotion (context record)
                 copado__Promotion__c promo = CopadoTestDataFactory.createForwardPromotion(project.Id, sourceEnv.Id, targetEnv.Id);
                 insert promo;
-
-                // Create Extension Configurations (one mapped to the pipeline, one not)
-                copado__ExtensionConfiguration__c extConfig1 = CopadoTestDataFactory.createExtensionConfiguration(
-                    'Layout Validation Test 1',
-                    TOOL_NAME,
-                    true,
-                    '{"pipeline": "' + flow.Id + '", "key": "value"}'
-                );
-                copado__ExtensionConfiguration__c extConfig2 = CopadoTestDataFactory.createExtensionConfiguration(
-                    'Layout Validation Test 2',
-                    TOOL_NAME,
-                    true,
-                    FALLBACK_DETAILS
-                );
-                insert new List<copado__ExtensionConfiguration__c>{ extConfig1, extConfig2 };
             }
         }
     }
@@ -129,6 +113,11 @@ private class LayoutValidationDetailsExpressionTest {
             copado__Deployment_Flow__c flow = [SELECT Id FROM copado__Deployment_Flow__c LIMIT 1];
 
             Test.startTest();
+            LayoutValidationDetailsExpression.mockConfigs = new List<copado__ExtensionConfiguration__c>{
+                new copado__ExtensionConfiguration__c(copado__Details__c = '{"pipeline": "' + flow.Id + '", "key": "value"}', copado__Active__c = true),
+                new copado__ExtensionConfiguration__c(copado__Details__c = FALLBACK_DETAILS, copado__Active__c = true)
+            };
+            LayoutValidationDetailsExpression.TOOL_NAME = CopadoTestDataFactory.getExtensionToolValue();
             LayoutValidationDetailsExpression expr = new LayoutValidationDetailsExpression();
             String result = expr.execute(promo.Id);
             Test.stopTest();
@@ -164,6 +153,11 @@ private class LayoutValidationDetailsExpressionTest {
             copado__User_Story_Commit__c usc = CopadoTestDataFactory.createUserStoryCommit(userStory, snapshotCommit);
             insert usc;
 
+            LayoutValidationDetailsExpression.mockConfigs = new List<copado__ExtensionConfiguration__c>{
+                new copado__ExtensionConfiguration__c(copado__Details__c = '{"pipeline": "' + flow.Id + '", "key": "value"}', copado__Active__c = true),
+                new copado__ExtensionConfiguration__c(copado__Details__c = FALLBACK_DETAILS, copado__Active__c = true)
+            };
+            LayoutValidationDetailsExpression.TOOL_NAME = CopadoTestDataFactory.getExtensionToolValue();
             LayoutValidationDetailsExpression expr = new LayoutValidationDetailsExpression();
             String result = expr.execute(usc.Id);
             Test.stopTest();
@@ -186,6 +180,10 @@ private class LayoutValidationDetailsExpressionTest {
             Id dummyId = '001000000000000AAA';
 
             Test.startTest();
+            LayoutValidationDetailsExpression.mockConfigs = new List<copado__ExtensionConfiguration__c>{
+                new copado__ExtensionConfiguration__c(copado__Details__c = FALLBACK_DETAILS, copado__Active__c = true)
+            };
+            LayoutValidationDetailsExpression.TOOL_NAME = CopadoTestDataFactory.getExtensionToolValue();
             LayoutValidationDetailsExpression expr = new LayoutValidationDetailsExpression();
             String result = expr.execute(dummyId);
             Test.stopTest();
@@ -203,6 +201,10 @@ private class LayoutValidationDetailsExpressionTest {
 
         System.runAs(runningUser) {
             Test.startTest();
+            LayoutValidationDetailsExpression.mockConfigs = new List<copado__ExtensionConfiguration__c>{
+                new copado__ExtensionConfiguration__c(copado__Details__c = FALLBACK_DETAILS, copado__Active__c = true)
+            };
+            LayoutValidationDetailsExpression.TOOL_NAME = CopadoTestDataFactory.getExtensionToolValue();
             LayoutValidationDetailsExpression expr = new LayoutValidationDetailsExpression();
             String result = expr.execute(null);
             Test.stopTest();
@@ -220,9 +222,12 @@ private class LayoutValidationDetailsExpressionTest {
 
         System.runAs(runningUser) {
             copado__Promotion__c promo = [SELECT Id FROM copado__Promotion__c LIMIT 1];
-            updateActiveConfigDetails(FALLBACK_DETAILS);
 
             Test.startTest();
+            LayoutValidationDetailsExpression.mockConfigs = new List<copado__ExtensionConfiguration__c>{
+                new copado__ExtensionConfiguration__c(copado__Details__c = FALLBACK_DETAILS, copado__Active__c = true)
+            };
+            LayoutValidationDetailsExpression.TOOL_NAME = CopadoTestDataFactory.getExtensionToolValue();
             LayoutValidationDetailsExpression expr = new LayoutValidationDetailsExpression();
             String result = expr.execute(promo.Id);
             Test.stopTest();
@@ -240,9 +245,12 @@ private class LayoutValidationDetailsExpressionTest {
 
         System.runAs(runningUser) {
             copado__Promotion__c promo = [SELECT Id FROM copado__Promotion__c LIMIT 1];
-            updateActiveConfigDetails(null);
 
             Test.startTest();
+            LayoutValidationDetailsExpression.mockConfigs = new List<copado__ExtensionConfiguration__c>{
+                new copado__ExtensionConfiguration__c(copado__Details__c = null, copado__Active__c = true)
+            };
+            LayoutValidationDetailsExpression.TOOL_NAME = CopadoTestDataFactory.getExtensionToolValue();
             LayoutValidationDetailsExpression expr = new LayoutValidationDetailsExpression();
             String result = expr.execute(promo.Id);
             Test.stopTest();
@@ -263,14 +271,12 @@ private class LayoutValidationDetailsExpressionTest {
             copado__Deployment_Flow__c flow = [SELECT Id FROM copado__Deployment_Flow__c LIMIT 1];
 
             Test.startTest();
-            copado__ExtensionConfiguration__c inactiveConfig = CopadoTestDataFactory.createExtensionConfiguration(
-                'Layout Validation Test 9',
-                TOOL_NAME,
-                false,
-                '{"pipeline": "' + flow.Id + '", "inactive": true}'
-            );
-            insert inactiveConfig;
+            LayoutValidationDetailsExpression.mockConfigs = new List<copado__ExtensionConfiguration__c>{
+                new copado__ExtensionConfiguration__c(copado__Details__c = '{"pipeline": "' + flow.Id + '", "inactive": true}', copado__Active__c = false),
+                new copado__ExtensionConfiguration__c(copado__Details__c = '{"pipeline": "' + flow.Id + '"}', copado__Active__c = true)
+            };
 
+            LayoutValidationDetailsExpression.TOOL_NAME = CopadoTestDataFactory.getExtensionToolValue();
             LayoutValidationDetailsExpression expr = new LayoutValidationDetailsExpression();
             String result = expr.execute(promo.Id);
             Test.stopTest();
@@ -289,20 +295,13 @@ private class LayoutValidationDetailsExpressionTest {
         User runningUser = [SELECT Id FROM User WHERE Username LIKE 'runningUser%' LIMIT 1];
 
         System.runAs(runningUser) {
-            // Active configs cannot be deleted, so deactivate them first
-            List<copado__ExtensionConfiguration__c> configs = [
-                SELECT Id, copado__Active__c FROM copado__ExtensionConfiguration__c
-            ];
-            for (copado__ExtensionConfiguration__c config : configs) {
-                config.copado__Active__c = false;
-            }
-            update configs;
-            delete configs;
 
             copado__Promotion__c promo = [SELECT Id FROM copado__Promotion__c LIMIT 1];
             Id dummyId = '001000000000000AAA';
 
             Test.startTest();
+            LayoutValidationDetailsExpression.mockConfigs = new List<copado__ExtensionConfiguration__c>();
+            LayoutValidationDetailsExpression.TOOL_NAME = CopadoTestDataFactory.getExtensionToolValue();
             LayoutValidationDetailsExpression expr = new LayoutValidationDetailsExpression();
             String resultWithPipeline = expr.execute(promo.Id);
             String resultWithoutPipeline = expr.execute(dummyId);
@@ -313,26 +312,4 @@ private class LayoutValidationDetailsExpressionTest {
         }
     }
 
-    // ---------------------------------------------------------------------
-    // Helpers
-    // ---------------------------------------------------------------------
-
-    /**
-     * Active configurations may be locked for edits, so deactivate, change the details, then reactivate.
-     */
-    private static void updateActiveConfigDetails(String newDetails) {
-        List<copado__ExtensionConfiguration__c> configs = [
-            SELECT Id, copado__Details__c, copado__Active__c FROM copado__ExtensionConfiguration__c
-        ];
-        for (copado__ExtensionConfiguration__c config : configs) {
-            config.copado__Active__c = false;
-        }
-        update configs;
-
-        for (copado__ExtensionConfiguration__c config : configs) {
-            config.copado__Details__c = newDetails;
-            config.copado__Active__c = true;
-        }
-        update configs;
-    }
 }

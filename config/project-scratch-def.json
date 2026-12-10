@@ -1,7 +1,9 @@
 {
   "orgName": "konstantinheidt company",
   "edition": "Developer",
+  "release": "Previous",
   "features": ["EnableSetPasswordInApi"],
+  "language": "en_US",
   "settings": {
     "lightningExperienceSettings": {
       "enableS1DesktopEnabled": true

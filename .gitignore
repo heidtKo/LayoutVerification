@@ -87,3 +87,4 @@ force-app/main/default/customMetadata/copado__UISection.copadoQuality__PMD_Exten
 
 force-app/main/default/classes/random-file-for-demo.txt
 helpers/.commands
+force-app/main/default/objects/copado__ExtensionConfiguration__c

@@ -10,6 +10,12 @@
       "dependencies": [
         {
           "package": "copadoDeployer@27.61"
+        },
+        {
+          "package": "copadoSourceFormat@9.46"
+        },
+        {
+          "package": "copadoQuality@6.11"
         }
       ]
     }

@@ -419,6 +419,19 @@ public class CopadoTestDataFactory {
         return 'Unit Test Extension Application';
     }
 
+    public static String getExtensionToolValue(){
+        Schema.DescribeFieldResult fieldDescribe = copado__ExtensionConfiguration__c.copado__ExtensionTool__c.getDescribe();
+
+        if(fieldDescribe.getType() == Schema.DisplayType.PICKLIST){
+            for(Schema.PicklistEntry entry : fieldDescribe.getPicklistValues()){
+                if(entry.isActive()){
+                    return entry.getValue();
+                }
+            }
+        }
+        return 'Layout Validation';
+    }
+
     /**
      * Creates (does not insert) an Extension Configuration.
      * The required Extension Application field is populated through getExtensionApplicationValue.

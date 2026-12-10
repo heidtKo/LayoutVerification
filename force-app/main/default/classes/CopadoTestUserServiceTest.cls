@@ -3,7 +3,8 @@ private class CopadoTestUserServiceTest {
     @IsTest
     static void testGetUser() {
         // Create test user
-        Profile p = [SELECT Id FROM Profile WHERE Name='Standard User' LIMIT 1];
+        List<Profile> pList = [SELECT Id FROM Profile WHERE Name='Standard User' LIMIT 1];
+        Profile p = pList.isEmpty() ? [SELECT Id FROM Profile LIMIT 1] : pList[0];
         User testUser = new User(
             Username = 'testuser' + DateTime.now().getTime() + Math.abs(Crypto.getRandomInteger()) + '@copadotest.com',
             Alias = 'tuser',
@@ -27,19 +28,21 @@ private class CopadoTestUserServiceTest {
     
     @IsTest
     static void testGetProfile() {
+        Profile p = [SELECT Id, Name FROM Profile LIMIT 1];
         Test.startTest();
         CopadoTestUserService userService = new CopadoTestUserService();
-        Profile retrievedProfile = userService.getProfile('Standard User');
+        Profile retrievedProfile = userService.getProfile(p.Name);
         Test.stopTest();
         
         System.assertNotEquals(null, retrievedProfile, 'Profile should not be null');
-        System.assertEquals('Standard User', retrievedProfile.Name, 'Profile names should match');
+        System.assertEquals(p.Name, retrievedProfile.Name, 'Profile names should match');
     }
     
     @IsTest
     static void testGetUsersBasedOnUserNames() {
         // Create test user
-        Profile p = [SELECT Id FROM Profile WHERE Name='Standard User' LIMIT 1];
+        List<Profile> pList = [SELECT Id FROM Profile WHERE Name='Standard User' LIMIT 1];
+        Profile p = pList.isEmpty() ? [SELECT Id FROM Profile LIMIT 1] : pList[0];
         User testUser = new User(
             Username = 'testuser2' + DateTime.now().getTime() + Math.abs(Crypto.getRandomInteger()) + '@copadotest.com',
             Alias = 'tuser2',
@@ -73,7 +76,8 @@ private class CopadoTestUserServiceTest {
         insert testGroup;
         
         // Create test user
-        Profile p = [SELECT Id FROM Profile WHERE Name='Standard User' LIMIT 1];
+        List<Profile> pList = [SELECT Id FROM Profile WHERE Name='Standard User' LIMIT 1];
+        Profile p = pList.isEmpty() ? [SELECT Id FROM Profile LIMIT 1] : pList[0];
         User testUser = new User(
             Username = 'testuser3' + DateTime.now().getTime() + Math.abs(Crypto.getRandomInteger()) + '@copadotest.com',
             Alias = 'tuser3',

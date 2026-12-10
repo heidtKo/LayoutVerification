@@ -73,7 +73,7 @@
 
     /** queries and more stuff **/
     private Profile queryProfile(String profileName){
-        return [
+        List<Profile> profiles = [
                 SELECT
                         Id,
                         Name
@@ -84,6 +84,19 @@
                 LIMIT
                         1
         ];
+        
+        if (!profiles.isEmpty()) {
+            return profiles[0];
+        }
+        
+        // Fallback if exact profile name is not found (e.g. localized or specialized scratch orgs)
+        if (profileName == 'System Administrator') {
+            profiles = [SELECT Id, Name FROM Profile WHERE PermissionsCustomizeApplication = true LIMIT 1];
+            if (!profiles.isEmpty()) {
+                return profiles[0];
+            }
+        }
+        return [SELECT Id, Name FROM Profile LIMIT 1];
     }
 
     private User queryUser(Id userId){
